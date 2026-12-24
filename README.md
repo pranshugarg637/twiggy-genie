@@ -165,6 +165,37 @@ A second one came from the full eval. When Gemini's free quota ran out, the back
 - **Hinglish:** "kuch teekha, 300 ke andar" works, and so does "haan, kar do" as a yes.
 - **Time of day:** suggestions follow the time in India and only show dishes that are safe for the user.
 
+## Test logins
+
+- **Web app:** sign up on the live site with any email and password. It takes ten seconds and your diet, allergies and city are set on the same form. Demo account: _add here_
+- **MCP and scripts:** no password needed. `POST /api/eval/token` (above) makes a fresh test user and returns its bearer token.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Commerce API: restaurants, menus, carts, orders, status simulator | Done |
+| Search filters: cuisine, veg, price, rating, delivery time | Done |
+| MCP server at `/mcp`, bearer token per user, 8 required tools with typed schemas | Done (plus `update_cart_item`, `get_past_orders`) |
+| `place_order` only with a valid, unexpired confirmation id | Done, enforced in code |
+| Genie: streaming, visible tool calls, live cart, multi-turn edits | Done |
+| One clarifying question, preview and wait for yes | Done |
+| Guardrails: allergens, diet, second yes above ₹2,000, injected text ignored | Done, in code |
+| `POST /api/eval/token` contract | Done |
+| Evals for 25+ intents, results in this README | Done (40 intents, plus 17 trap tests) |
+| Bonus: Hinglish, voice, time-of-day suggestions | Done |
+| Bonus: group orders | Not done |
+| 3D landing page | Done |
+
+## AI usage log
+
+I used Claude (Anthropic) as a coding assistant throughout. What that looked like:
+
+- **Me:** chose the stack (React, Express, MongoDB, because I know them best), set the scope and bonuses, ran and tested the app on my laptop, found bugs in real use (for example, Genie emptying my cart when I asked for food from a second restaurant, and replies that looked stuck), decided how multi-restaurant orders should behave, ran the evals and deployed.
+- **Claude:** wrote most of the code and docs from my direction, explained each part, and fixed the bugs I reported.
+- **Inside the app:** Genie runs on Gemini 3.5 Flash-Lite with Groq as a backup. The AI only suggests; every rule that matters is checked by code.
+
+
 ## Choices we made
 
 - **`is_open` decides if a restaurant takes orders**, as the dataset's README says. `open_hours` is only shown, because 9 restaurants are closed even though their hours look normal.
