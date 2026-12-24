@@ -1,0 +1,61 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Twiggy commerce API, MCP server and Genie, the ordering agent that uses the same MCP tools.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,magenta \"node --import tsx server/index.ts\" \"vite client\"",
+    "build": "vite build client && tsc -p tsconfig.server.json",
+    "start": "node dist/server/index.js",
+    "seed": "tsx server/seed.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p client/tsconfig.json",
+    "test": "vitest run",
+    "eval:guardrails": "tsx evals/guardrails.ts",
+    "eval": "tsx evals/run.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.147",
+    "@ai-sdk/groq": "^4.0.100",
+    "@ai-sdk/mcp": "^2.0.120",
+    "@ai-sdk/provider": "^4.0.43",
+    "@modelcontextprotocol/express": "^2.0.3",
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "ai": "^7.1.16",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "mongoose": "^9.13.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@ai-sdk/react": "^4.0.212",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

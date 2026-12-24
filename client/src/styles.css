@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource/mukta/400.css";
+@import "@fontsource/mukta/500.css";
+@import "@fontsource/mukta/600.css";
+@import "@fontsource/mukta/700.css";
+@import "@fontsource/baloo-2/600.css";
+@import "@fontsource/baloo-2/700.css";
+
+/*
+ * Colours come from a South Indian meal: banana leaf, turmeric, dried chilli,
+ * served on a steel plate. The order itself is a kitchen ticket.
+ */
+@theme {
+  --font-sans: "Mukta", system-ui, sans-serif;
+  --font-display: "Baloo 2", "Mukta", system-ui, sans-serif;
+  --color-steel: #e6ecee;
+  --color-steel-dark: #c9d4d7;
+  --color-paper: #ffffff;
+  --color-ink: #17302a;
+  --color-soft: #52685f;
+  --color-leaf: #0e5a3a;
+  --color-leaf-deep: #0a4229;
+  --color-leaf-pale: #d9ebdf;
+  --color-turmeric: #f4b91f;
+  --color-turmeric-pale: #fdf0c6;
+  --color-chilli: #b3261e;
+  --color-chilli-pale: #fbe3e0;
+}
+
+html { background: var(--color-steel); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--color-turmeric); outline-offset: 2px; }
+.numbers { font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 font-semibold transition-colors disabled:opacity-50; }
+  .btn-main { @apply bg-leaf text-white hover:bg-leaf-deep; }
+  .btn-order { @apply bg-turmeric text-ink hover:bg-[#e5aa0c]; }
+  .btn-plain { @apply border border-steel-dark bg-paper text-ink hover:border-leaf; }
+  .field { @apply min-h-11 w-full rounded-lg border border-steel-dark bg-paper px-3 text-ink placeholder:text-soft/70 focus:border-leaf; }
+  .chip { @apply min-h-10 rounded-full border border-leaf/40 bg-paper px-4 py-1.5 text-left font-medium text-leaf hover:bg-leaf-pale disabled:opacity-60; }
+}
+
+/* A torn ticket: straight sides, zigzag bottom. */
+.ticket {
+  --tooth: 9px;
+  background: var(--color-paper);
+  padding-bottom: calc(1rem + var(--tooth));
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--tooth)) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--tooth)) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat;
+}
+
+/* A new line on the ticket flashes once, so you notice what Genie changed. */
+@keyframes stamped { from { background: var(--color-turmeric-pale); } to { background: transparent; } }
+.stamped { animation: stamped 1.4s ease-out; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.blink { animation: blink 1.2s infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+dialog::backdrop { background: rgb(10 40 28 / 0.55); }
