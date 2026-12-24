@@ -12,20 +12,21 @@ Order food by talking to an AI, safely. Three pieces in one project:
 |---|---|
 | ![Preview](docs/chat.jpg) | ![Tracking](docs/tracking.jpg) |
 
-**Live app:** _add your link here_
+**Live app:** https://twiggy-genie-eight-self.vercel.app  
+**MCP server:** `https://twiggy-genie-eight-self.vercel.app/mcp` (Streamable HTTP, bearer token)
 
 **Stack:** React, Vite, Express, MongoDB, TypeScript, the official MCP SDK, Vercel AI SDK, three.js. How it fits together: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Get a test token
 
 ```bash
-curl -X POST https://YOUR-APP/api/eval/token \
+curl -X POST https://twiggy-genie-eight-self.vercel.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
 ```json
-{ "token": "twg_...", "mcp_url": "https://YOUR-APP/mcp" }
+{ "token": "twg_...", "mcp_url": "https://twiggy-genie-eight-self.vercel.app/mcp" }
 ```
 
 Each call creates a new user with that profile. The token is the bearer token for `/mcp` and works for 7 days. `diet` is `veg`, `jain`, `eggetarian` or `nonveg`. People can also create a token in the web app under **Connect AI apps**.
@@ -35,14 +36,14 @@ Each call creates a new user with that profile. The token is the bearer token fo
 **MCP Inspector**
 
 ```bash
-npx @modelcontextprotocol/inspector --cli https://YOUR-APP/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-eight-self.vercel.app/mcp --transport http \
   --header "Authorization: Bearer YOUR_TOKEN" --method tools/list
 ```
 
 **Cursor**, in `.cursor/mcp.json`
 
 ```json
-{ "mcpServers": { "twiggy": { "url": "https://YOUR-APP/mcp", "headers": { "Authorization": "Bearer YOUR_TOKEN" } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-eight-self.vercel.app/mcp", "headers": { "Authorization": "Bearer YOUR_TOKEN" } } } }
 ```
 
 **Claude Desktop**, in Settings, Developer, Edit Config
@@ -52,7 +53,7 @@ npx @modelcontextprotocol/inspector --cli https://YOUR-APP/mcp --transport http 
   "mcpServers": {
     "twiggy": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://YOUR-APP/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
+      "args": ["-y", "mcp-remote", "https://twiggy-genie-eight-self.vercel.app/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
       "env": { "TWIGGY_AUTH": "Bearer YOUR_TOKEN" }
     }
   }
@@ -142,7 +143,7 @@ Failed tasks:
 These failures led to two fixes: the grader now also reads Genie's clarifying questions, and "Yes, I am sure" (the app's own button text) now counts as a clear yes. A later partial run on the backup model found the problem described below, also fixed.
 <!-- evals:end -->
 
-To test a deployed server: `BASE_URL=https://YOUR-APP npm run eval`.
+To test a deployed server: `BASE_URL=https://twiggy-genie-eight-self.vercel.app npm run eval`.
 
 ### Some of the 40 intents have no answer
 
