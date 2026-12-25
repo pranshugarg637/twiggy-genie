@@ -122,25 +122,20 @@ The first start loads the 120 restaurants and 3,000 dishes. `npm run seed` loads
 <!-- evals:start -->
 | Metric | Result |
 |---|---|
-| Task success | 34 of 40 (85%) |
+| Task success | 37 of 40 (93%) |
 | Constraint violations | 0 |
-| Average tool calls per task | 4.8 |
-| Reply time, median and p95 | 8.4s and 25.8s |
-| Tokens per task, in and out | 31518 and 638 |
-| Cost per task at paid prices | $0.0111 |
-| Models used | gemini-3.5-flash-lite |
-| Date | 2026-12-22 |
+| Average tool calls per task | 4.3 |
+| Reply time, median and p95 | 5.0s and 27.4s |
+| Tokens per task, in and out | 24114 and 700 |
+| Cost per task at paid prices | $0.0088 |
+| Models used | openai/gpt-oss-120b, gemini-3.5-flash-lite |
+| Date | 2026-12-25 |
 
 Failed tasks:
 
-- #5 "order 10 paneer biryanis for the office" (Pune): did not say that nothing matches
-- #17 "chinese food, I am allergic to soy" (Pune): did not say why the request was not possible
-- #24 "chinese food, I am allergic to soy" (Chennai): did not say why the request was not possible
-- #29 "chicken biryani for two" (Pune): did not say that nothing matches
-- #31 "chinese food, I am allergic to soy" (Bengaluru): did not say why the request was not possible
-- #38 "chinese food, I am allergic to soy" (Mumbai): did not say why the request was not possible
-
-These failures led to two fixes: the grader now also reads Genie's clarifying questions, and "Yes, I am sure" (the app's own button text) now counts as a clear yes. A later partial run on the backup model found the problem described below, also fixed.
+- #1 "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian" (Bengaluru): never got to an order
+- #2 "get me a light jain lunch" (Mumbai): never got to an order
+- #8 "chicken biryani for two" (Mumbai): never got to an order
 <!-- evals:end -->
 
 To test a deployed server: `BASE_URL=https://twiggy-genie-eight-self.vercel.app npm run eval`.

@@ -7,6 +7,7 @@
  *   npm run eval -- --all        all 40
  *   npm run eval -- --ids 1,5,8  only these
  *   npm run eval -- --all --resume   continue a run that stopped (for example when the free AI quota ran out)
+ *   npm run eval -- --all --resume --retry-failed   run only the failed ones again, keep the passes
  *
  * EVAL_PAUSE_MS (default 20000) spaces out messages for free-tier limits.
  */
@@ -154,7 +155,9 @@ const folder = new URL("./results/", import.meta.url);
 mkdirSync(folder, { recursive: true });
 const progressFile = new URL("progress.json", folder);
 const earlier: Result[] = args.includes("--resume") && existsSync(progressFile) ? JSON.parse(readFileSync(progressFile, "utf8")).results : [];
-const results: Result[] = earlier.filter((r) => !r.reason.startsWith("error:") && chosen.some((i) => i.id === r.id));
+// --retry-failed runs the failed intents again and keeps the passes, for example after a fix.
+const retryFailed = args.includes("--retry-failed");
+const results: Result[] = earlier.filter((r) => !r.reason.startsWith("error:") && !(retryFailed && !r.pass) && chosen.some((i) => i.id === r.id));
 const todo = chosen.filter((i) => !results.some((r) => r.id === i.id));
 if (results.length > 0) console.log(`Keeping ${results.length} finished intents from the last run.`);
 console.log(`Running ${todo.length} intents against ${BASE_URL}\n`);
