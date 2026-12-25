@@ -167,7 +167,7 @@ A second one came from the full eval. When Gemini's free quota ran out, the back
 
 ## Test logins
 
-- **Web app:** sign up on the live site with any email and password. It takes ten seconds and your diet, allergies and city are set on the same form. Demo account: _add here_
+- **Web app:** sign up on the live site with any email and password. It takes ten seconds and your diet, allergies and city are set on the same form. Demo account: rahul7@gmail.com (both email and password is same)
 - **MCP and scripts:** no password needed. `POST /api/eval/token` (above) makes a fresh test user and returns its bearer token.
 
 ## Feature status
