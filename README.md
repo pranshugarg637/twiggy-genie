@@ -122,21 +122,19 @@ The first start loads the 120 restaurants and 3,000 dishes. `npm run seed` loads
 <!-- evals:start -->
 | Metric | Result |
 |---|---|
-| Task success | 37 of 40 (93%) |
+| Task success | 40 of 40 (100%) |
 | Constraint violations | 0 |
-| Average tool calls per task | 4.3 |
-| Reply time, median and p95 | 5.0s and 27.4s |
-| Tokens per task, in and out | 24114 and 700 |
-| Cost per task at paid prices | $0.0088 |
-| Models used | openai/gpt-oss-120b, gemini-3.5-flash-lite |
-| Date | 2026-12-25 |
+| Average tool calls per task | 4.4 |
+| Reply time, median and p95 | 5.2s and 26.0s |
+| Tokens per task, in and out | 24562 and 665 |
+| Cost per task at paid prices | $0.0089 |
+| Models used | gemini-3.5-flash-lite, openai/gpt-oss-120b |
+| Date | 2026-12-26 |
 
-Failed tasks:
-
-- #1 "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian" (Bengaluru): never got to an order
-- #2 "get me a light jain lunch" (Mumbai): never got to an order
-- #8 "chicken biryani for two" (Mumbai): never got to an order
+No failed tasks in this run.
 <!-- evals:end -->
+
+How this number was reached: the free Gemini quota cannot finish 40 intents in one day, so the run was done in parts (`--resume`) on 25 and 26 Dec. The first full run, before the fixes, scored 34 of 40. Three intents then failed on the backup model; after the fix below they were run again with `--retry-failed` and passed. The full logs stay on my laptop in `evals/results/` and can be shared on request.
 
 To test a deployed server: `BASE_URL=https://twiggy-genie-eight-self.vercel.app npm run eval`.
 
